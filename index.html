@@ -3,11 +3,29 @@
 *{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#172c42;font:14px system-ui}header,article,dialog,button,input,textarea{background:white}main,nav{width:min(1160px,92%);margin:auto}nav,.line,.row,.actions,.summary,button,.stat{display:flex;align-items:center;gap:12px}nav{height:74px}header{border-bottom:1px solid #dde4ea}strong{font-size:22px;letter-spacing:-1px}.push{margin-left:auto}button,input,textarea,dialog,article{border:1px solid #dce3ea;border-radius:9px;color:inherit;font:inherit}button{cursor:pointer;font-weight:600;padding:11px 16px;justify-content:center;gap:8px}button:hover{background:#eef7f7}.primary{background:#00796f;color:white;border-color:transparent}.primary:hover{background:#00645c}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.logo{background:#00796f;border-radius:11px;padding:5px;width:37px;height:37px;color:white;stroke-width:4.7}h1{font-size:32px;letter-spacing:-1.2px;margin:0 0 6px}p,small,footer{color:#607286;margin:0}main{padding:34px 0}.summary{background:#e4f4f1;border:1px solid #cbe7e2;border-radius:15px;padding:23px 6px;margin:26px 0 30px}.stat{flex:1;padding-left:3%;border-left:1px solid #c3e1dd;color:#395e61;font-size:13px}.stat:first-child{border:0}.stat svg{width:42px;height:42px;padding:10px;background:#ffffffaa;border-radius:12px;color:#00776d}.stat b{display:block;font-size:24px;color:#123c40}h2{font-size:19px;letter-spacing:-.4px;margin:0}.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:18px;margin:17px 0}article{border-radius:15px;padding:19px 19px 10px;box-shadow:0 2px 4px #16325305;min-width:0}.avatar{display:grid;place-items:center;min-width:42px;height:42px;border-radius:50%;font-weight:700}.name{font-size:16px;font-weight:650;overflow-wrap:anywhere}.name small{display:block;font-weight:400;margin-top:3px;font-size:12px}.pts{color:#006f66;background:#e6f6f2;border-radius:7px;padding:6px 9px;font-weight:650;white-space:nowrap;font-size:13px}.track{height:5px;background:#ecf0f4;border-radius:5px;margin:17px 0 8px}.track div{height:100%;background:#22a695;border-radius:5px}.row{border:0;border-bottom:1px solid #edf0f4;width:100%;padding:12px 2px;border-radius:0;font-weight:550}.row:last-child{border:none}.row svg{color:#8291a3}.row span{font-size:12px;font-weight:550;padding:4px 9px;border-radius:6px;margin-right:6px}.a1{background:#e6f2ff;color:#3266a2}.a2{background:#fff3d8;color:#916008}.a3{background:#ffe9e6;color:#b23f39}footer{font-size:13px;margin-top:24px}.link{background:transparent;border:0;color:#00776d;padding:5px;font-size:13px}dialog{width:min(540px,94%);padding:24px;border-radius:16px}dialog::backdrop{background:#13273b66}dialog p{margin:14px 0}textarea,input{padding:9px;width:100%;margin:6px 0 13px}textarea{height:116px}label{font-weight:600}#warning,#err{color:#a23228}#warning article{margin-bottom:20px}#move button{width:100%;margin-top:8px}button:disabled{opacity:.5;cursor:default}
 @media(max-width:780px){.hero,.summary{flex-wrap:wrap}.actions{margin:8px 0 0;width:100%}.actions button{flex:1;padding:10px 5px}.stat{flex:0 0 47%;border:none}.summary{padding:14px 0}.stat svg{width:32px;height:32px;padding:6px}.stat b{font-size:20px}nav button{font-size:12px;padding:9px}h1{font-size:27px}}
 @media print{.actions,nav button,.link,footer{display:none}.board{grid-template-columns:1fr 1fr}article{break-inside:avoid}}
+
+body{background:#f4f6fb;color:#192b48}
+header{background:#182946;color:white}
+.logo,.primary{background:#176c62}
+nav button{color:white;background:#ffffff12;border-color:#ffffff38}
+nav button:hover{background:#ffffff26}
+.summary{background:white;border-color:#dfe5ef}
+.stat{border-color:#e3e9ef}
+.stat svg{background:#def5ec}
+.tabs{display:flex;gap:6px;align-items:center;margin-bottom:24px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:#50627a}
+.tabs button.active{background:#d4eee6;color:#126353}
+.tabs button:hover{background:#e3eaf2}
+.tabs small{margin-left:auto}
+#swapList{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#swapList button{font-size:13px}
+@media(max-width:620px){nav{gap:6px}nav strong{font-size:17px}nav button{padding:8px}.tabs small{width:100%;margin:6px 0}.stat{font-size:12px}.summary{gap:15px 6px}}
+@media print{.tabs,nav button{display:none}header{color:black}}
 </style>
-<header><nav><svg class=logo viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><strong>Shiftwell</strong><button class=push onclick="print()" data-icon="print">Print assignments</button></nav></header>
-<main><div class="line hero"><div><h1>Patient assignments</h1><p id=shift></p></div><div class="actions push"><button onclick="edit()" data-icon="edit">Edit shift</button><button class=primary onclick="assign()" data-icon="shuffle">Auto-assign</button></div></div>
+<header><nav><svg class=logo viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><strong>Shiftwell</strong><button class=push onclick="print()" data-icon="print">Print</button><button onclick="downloadPlan()">Export CSV</button></nav></header>
+<main><div class=tabs><button id=day onclick="switchShift(0)">☀ Day shift</button><button id=night onclick="switchShift(1)">☾ Night shift</button><small>Practice only · Use fictional data · Reload clears edits</small></div><div class="line hero"><div><h1>Patient assignments</h1><p id=shift></p></div><div class="actions push"><button onclick="edit()" data-icon="edit">Edit shift</button><button class=primary onclick="remember();assign()" data-icon="shuffle">Auto-assign</button></div></div>
 <section class=summary id=stats></section><div id=warning></div>
-<div class=line><h2>Assignment board</h2><button class="link push" onclick="info.showModal()" data-icon="info">How it works</button></div>
+<div class=line><h2>Assignment board</h2><button id=undoBtn class="link push" onclick="undo()">↶ Undo</button><button class="link" onclick="info.showModal()" data-icon="info">How it works</button></div>
 <section class=board id=board></section>
 <footer>Draft for charge nurse review. Use fictional data only. Changes stay in this tab until reload.</footer></main>
 <dialog id=info><h2>Balancing workload</h2><p>Low acuity counts as 1 point, moderate as 2 and high as 3. Each room or bed represents one patient.</p><p>Auto-assign replaces manual moves. It places higher acuity patients first with the available nurse carrying the fewest points, then fewest patients. Ties favor roster order. Bars compare points with the highest current load. The gap is the difference between highest and lowest totals.</p><p>Select a room to move it. Check qualifications, ratios, isolation needs and location separately before using any draft.</p><button onclick="info.close()">Close</button></dialog>
@@ -22,7 +40,50 @@ const paths={print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z',edit:'M4 16L17 3l
 const icon=k=>'<svg viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>',safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
 document.querySelectorAll('[data-icon]').forEach(b=>b.innerHTML=icon(b.dataset.icon)+b.innerHTML)
 let team=['Maya Chen','James Wilson','Sofia Patel','Noah Brooks','Ava Nguyen','Elena Rivera'].map(n=>[n,5]),beds=Array.from({length:24},(_,i)=>[String(301+i),[3,2,2,1,2,1,3,1,2,1,2,1][i%12]]),owners=[]
-shift.textContent='Medical–Surgical   ·   Day shift, 7 AM – 7 PM   ·   Sample data'
+let current=0, historyStack=[], shifts=[]
+function snapshot(){
+ return {team,beds,owners:owners.slice(),title:shift.textContent}
+}
+function restore(data){
+ team=data.team
+ beds=data.beds
+ owners=data.owners.slice()
+ shift.textContent=data.title
+ render()
+}
+function remember(){
+ historyStack.push(snapshot())
+ if(historyStack.length>40)historyStack.shift()
+}
+function undo(){
+ if(historyStack.length)restore(historyStack.pop())
+}
+function switchShift(next){
+ shifts[current]={data:snapshot(),stack:historyStack}
+ current=next
+ historyStack=shifts[next].stack
+ restore(shifts[next].data)
+}
+function downloadPlan(){
+ const rows=[['Shift','Unit','Room','Acuity points','Nurse'],...beds.map(([room,a],i)=>[current?'Night':'Day',shift.textContent,room,a,team[owners[i]]?.[0]??'Unassigned'])]
+ function quote(v){
+  let t=String(v)
+  if(/^\s*[=+@-]/.test(t))t="'"+t
+  return '"'+t.replaceAll('"','""')+'"'
+ }
+ const blob=new Blob([rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(blob)
+ link.download='shiftwell-'+(current?'night':'day')+'.csv'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+function swap(i,j){
+ remember()
+ ;[owners[i],owners[j]]=[owners[j],owners[i]]
+ move.close()
+ render()
+}
 function assign(){
 let points=team.map(()=>0),counts=points.slice()
 owners=beds.map(()=>-1)
@@ -33,6 +94,9 @@ if(n!==undefined){owners[i]=n;counts[n]++;points[n]+=beds[i][1]}
 render()
 }
 function render(){
+ day.classList.toggle('active',current===0)
+ night.classList.toggle('active',current===1)
+ undoBtn.disabled=!historyStack.length
 const list=n=>beds.map((_,i)=>i).filter(i=>owners[i]===n),loads=team.map((_,n)=>list(n).reduce((s,i)=>s+beds[i][1],0)),max=Math.max(...loads)
 stats.innerHTML=[['team','Nurses on shift',team.length],['bed','Patients assigned',(beds.length-list(-1).length)+' / '+beds.length],['pulse','Avg. workload',(loads.reduce((a,b)=>a+b)/team.length).toFixed(1)+' pts'],['bars','Workload gap',(max-Math.min(...loads))+' pts']].map(([k,l,v])=>'<div class=stat>'+icon(k)+'<div>'+l+'<b>'+v+'</b></div></div>').join('')
 const rows=n=>list(n).map(i=>{let [r,a]=beds[i];return '<button class=row onclick="transfer('+i+')">'+icon('bed')+'Room '+safe(r)+'<span class="push a'+a+'">'+['','Low','Moderate','High'][a]+'</span>'+icon('arrow')+'</button>'}).join('')
@@ -40,7 +104,11 @@ warning.innerHTML=list(-1).length?'<article><b>'+list(-1).length+' unassigned ·
 board.innerHTML=team.map(([name,cap],n)=>'<article><div class=line><div class=avatar style="background:'+['#ccefe9','#dce8ff','#ede1ff','#ffe4d3','#fbe0ec','#dfefca'][n%6]+'">'+safe(name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())+'</div><div class=name>'+safe(name)+'<small>'+list(n).length+' / '+cap+' patients</small></div><div class="pts push">'+loads[n]+' pts</div></div><div class=track><div style="width:'+100*loads[n]/(max||1)+'%"></div></div>'+rows(n)+'</article>').join('')
 }
 function transfer(i){
-move.innerHTML='<h2>Move room '+safe(beds[i][0])+'</h2>'+team.map(([name,c],n)=>{let count=owners.filter(x=>x===n).length;return '<button '+(owners[i]===n||count>=c?'disabled':'')+' onclick="owners['+i+']='+n+';move.close();render()">'+safe(name)+' · '+count+'/'+c+(owners[i]===n?' (current)':'')+'</button>'}).join('')+'<button onclick="move.close()">Cancel</button>'
+move.innerHTML='<h2>Move room '+safe(beds[i][0])+'</h2>'+team.map(([name,c],n)=>{let count=owners.filter(x=>x===n).length;return '<button '+(owners[i]===n||count>=c?'disabled':'')+' onclick="remember();owners['+i+']='+n+';move.close();render()">'+safe(name)+' · '+count+'/'+c+(owners[i]===n?' (current)':'')+'</button>'}).join('')+'<button onclick="move.close()">Cancel</button>'
+if(owners[i]>=0){
+ const options=beds.map(([r,a],j)=>owners[j]>=0&&owners[j]!==owners[i]?'<button onclick="swap('+i+','+j+')">'+safe(r)+' · '+a+' pts · '+safe(team[owners[j]][0])+'</button>':'').join('')
+ if(options)move.insertAdjacentHTML('beforeend','<details><summary style="padding:18px 0;cursor:pointer">Swap with another room</summary><div id=swapList>'+options+'</div></details>')
+}
 move.showModal()
 }
 for(let el of [nurses,rooms]){
@@ -58,7 +126,12 @@ seen.add(name.toLowerCase());return [name,+v]
 })
 }
 form.onsubmit=e=>{e.preventDefault();try{
-let t=parse(nurses,Infinity),b=parse(rooms,3);team=t;beds=b;shift.textContent=titleInput.value;assign();editor.close()
+let t=parse(nurses,Infinity),b=parse(rooms,3);remember();team=t;beds=b;shift.textContent=titleInput.value;assign();editor.close()
 }catch(error){err.textContent=error.message}}
+shift.textContent='Medical–Surgical · 7 AM – 7 PM · Sample data'
 assign()
+shifts[1]={stack:[],data:{team:['Leo Park','Emma Davis','Sam Ali','Olivia Hall','Alex James'].map(n=>[n,5]),beds:beds.map(([id,a])=>[id,a]),owners:[],title:'Medical–Surgical · 7 PM – 7 AM · Sample data'}}
+switchShift(1)
+assign()
+switchShift(0)
 </script>
