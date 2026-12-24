@@ -1,0 +1,64 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Shiftwell · Assignments</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#172c42;font:14px system-ui}header,article,dialog,button,input,textarea{background:white}main,nav{width:min(1160px,92%);margin:auto}nav,.line,.row,.actions,.summary,button,.stat{display:flex;align-items:center;gap:12px}nav{height:74px}header{border-bottom:1px solid #dde4ea}strong{font-size:22px;letter-spacing:-1px}.push{margin-left:auto}button,input,textarea,dialog,article{border:1px solid #dce3ea;border-radius:9px;color:inherit;font:inherit}button{cursor:pointer;font-weight:600;padding:11px 16px;justify-content:center;gap:8px}button:hover{background:#eef7f7}.primary{background:#00796f;color:white;border-color:transparent}.primary:hover{background:#00645c}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.logo{background:#00796f;border-radius:11px;padding:5px;width:37px;height:37px;color:white;stroke-width:4.7}h1{font-size:32px;letter-spacing:-1.2px;margin:0 0 6px}p,small,footer{color:#607286;margin:0}main{padding:34px 0}.summary{background:#e4f4f1;border:1px solid #cbe7e2;border-radius:15px;padding:23px 6px;margin:26px 0 30px}.stat{flex:1;padding-left:3%;border-left:1px solid #c3e1dd;color:#395e61;font-size:13px}.stat:first-child{border:0}.stat svg{width:42px;height:42px;padding:10px;background:#ffffffaa;border-radius:12px;color:#00776d}.stat b{display:block;font-size:24px;color:#123c40}h2{font-size:19px;letter-spacing:-.4px;margin:0}.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:18px;margin:17px 0}article{border-radius:15px;padding:19px 19px 10px;box-shadow:0 2px 4px #16325305;min-width:0}.avatar{display:grid;place-items:center;min-width:42px;height:42px;border-radius:50%;font-weight:700}.name{font-size:16px;font-weight:650;overflow-wrap:anywhere}.name small{display:block;font-weight:400;margin-top:3px;font-size:12px}.pts{color:#006f66;background:#e6f6f2;border-radius:7px;padding:6px 9px;font-weight:650;white-space:nowrap;font-size:13px}.track{height:5px;background:#ecf0f4;border-radius:5px;margin:17px 0 8px}.track div{height:100%;background:#22a695;border-radius:5px}.row{border:0;border-bottom:1px solid #edf0f4;width:100%;padding:12px 2px;border-radius:0;font-weight:550}.row:last-child{border:none}.row svg{color:#8291a3}.row span{font-size:12px;font-weight:550;padding:4px 9px;border-radius:6px;margin-right:6px}.a1{background:#e6f2ff;color:#3266a2}.a2{background:#fff3d8;color:#916008}.a3{background:#ffe9e6;color:#b23f39}footer{font-size:13px;margin-top:24px}.link{background:transparent;border:0;color:#00776d;padding:5px;font-size:13px}dialog{width:min(540px,94%);padding:24px;border-radius:16px}dialog::backdrop{background:#13273b66}dialog p{margin:14px 0}textarea,input{padding:9px;width:100%;margin:6px 0 13px}textarea{height:116px}label{font-weight:600}#warning,#err{color:#a23228}#warning article{margin-bottom:20px}#move button{width:100%;margin-top:8px}button:disabled{opacity:.5;cursor:default}
+@media(max-width:780px){.hero,.summary{flex-wrap:wrap}.actions{margin:8px 0 0;width:100%}.actions button{flex:1;padding:10px 5px}.stat{flex:0 0 47%;border:none}.summary{padding:14px 0}.stat svg{width:32px;height:32px;padding:6px}.stat b{font-size:20px}nav button{font-size:12px;padding:9px}h1{font-size:27px}}
+@media print{.actions,nav button,.link,footer{display:none}.board{grid-template-columns:1fr 1fr}article{break-inside:avoid}}
+</style>
+<header><nav><svg class=logo viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg><strong>Shiftwell</strong><button class=push onclick="print()" data-icon="print">Print assignments</button></nav></header>
+<main><div class="line hero"><div><h1>Patient assignments</h1><p id=shift></p></div><div class="actions push"><button onclick="edit()" data-icon="edit">Edit shift</button><button class=primary onclick="assign()" data-icon="shuffle">Auto-assign</button></div></div>
+<section class=summary id=stats></section><div id=warning></div>
+<div class=line><h2>Assignment board</h2><button class="link push" onclick="info.showModal()" data-icon="info">How it works</button></div>
+<section class=board id=board></section>
+<footer>Draft for charge nurse review. Use fictional data only. Changes stay in this tab until reload.</footer></main>
+<dialog id=info><h2>Balancing workload</h2><p>Low acuity counts as 1 point, moderate as 2 and high as 3. Each room or bed represents one patient.</p><p>Auto-assign replaces manual moves. It places higher acuity patients first with the available nurse carrying the fewest points, then fewest patients. Ties favor roster order. Bars compare points with the highest current load. The gap is the difference between highest and lowest totals.</p><p>Select a room to move it. Check qualifications, ratios, isolation needs and location separately before using any draft.</p><button onclick="info.close()">Close</button></dialog>
+<dialog id=editor><form id=form><h2>Edit shift</h2><p>Enter one shift or load simple CSV files without headers. Use fictional data only.</p>
+<label>Shift name<input id=titleInput required maxlength=80></label>
+<label>Nurses · name, maximum patients<textarea id=nurses required></textarea></label>
+<label>Rooms · bed ID, acuity (1 low, 2 moderate, 3 high)<textarea id=rooms required></textarea></label>
+<p id=err></p><div class=line><button type=button onclick="editor.close()">Cancel</button><button class="primary push">Save & auto-assign</button></div></form></dialog>
+<dialog id=move></dialog>
+<script>
+const paths={print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z',edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',shuffle:'M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3',info:'M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18M12 11v5m0-9v.3',bed:'M2 19V5m0 11h20v3m0-3v-5q0-2-3-2h-8v7M6.5 9a2 2 0 1 0 .01 0',team:'M3 20v-2a6 5 0 0 1 12 0v2M9 4a3.5 3.5 0 1 0 .01 0M16 5q6 3 0 6m2 3q4 1 3 6',pulse:'M2 12h5l3-9 4 18 3-9h5',bars:'M5 20V11M12 20V4M19 20v-6',arrow:'M9 6l6 6-6 6'}
+const icon=k=>'<svg viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>',safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
+document.querySelectorAll('[data-icon]').forEach(b=>b.innerHTML=icon(b.dataset.icon)+b.innerHTML)
+let team=['Maya Chen','James Wilson','Sofia Patel','Noah Brooks','Ava Nguyen','Elena Rivera'].map(n=>[n,5]),beds=Array.from({length:24},(_,i)=>[String(301+i),[3,2,2,1,2,1,3,1,2,1,2,1][i%12]]),owners=[]
+shift.textContent='Medical–Surgical   ·   Day shift, 7 AM – 7 PM   ·   Sample data'
+function assign(){
+let points=team.map(()=>0),counts=points.slice()
+owners=beds.map(()=>-1)
+beds.map((_,i)=>i).sort((a,b)=>beds[b][1]-beds[a][1]).forEach(i=>{
+let n=team.map((_,j)=>j).filter(j=>counts[j]<team[j][1]).sort((a,b)=>points[a]-points[b]||counts[a]-counts[b])[0]
+if(n!==undefined){owners[i]=n;counts[n]++;points[n]+=beds[i][1]}
+})
+render()
+}
+function render(){
+const list=n=>beds.map((_,i)=>i).filter(i=>owners[i]===n),loads=team.map((_,n)=>list(n).reduce((s,i)=>s+beds[i][1],0)),max=Math.max(...loads)
+stats.innerHTML=[['team','Nurses on shift',team.length],['bed','Patients assigned',(beds.length-list(-1).length)+' / '+beds.length],['pulse','Avg. workload',(loads.reduce((a,b)=>a+b)/team.length).toFixed(1)+' pts'],['bars','Workload gap',(max-Math.min(...loads))+' pts']].map(([k,l,v])=>'<div class=stat>'+icon(k)+'<div>'+l+'<b>'+v+'</b></div></div>').join('')
+const rows=n=>list(n).map(i=>{let [r,a]=beds[i];return '<button class=row onclick="transfer('+i+')">'+icon('bed')+'Room '+safe(r)+'<span class="push a'+a+'">'+['','Low','Moderate','High'][a]+'</span>'+icon('arrow')+'</button>'}).join('')
+warning.innerHTML=list(-1).length?'<article><b>'+list(-1).length+' unassigned · Review staffing</b>'+rows(-1)+'</article>':''
+board.innerHTML=team.map(([name,cap],n)=>'<article><div class=line><div class=avatar style="background:'+['#ccefe9','#dce8ff','#ede1ff','#ffe4d3','#fbe0ec','#dfefca'][n%6]+'">'+safe(name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase())+'</div><div class=name>'+safe(name)+'<small>'+list(n).length+' / '+cap+' patients</small></div><div class="pts push">'+loads[n]+' pts</div></div><div class=track><div style="width:'+100*loads[n]/(max||1)+'%"></div></div>'+rows(n)+'</article>').join('')
+}
+function transfer(i){
+move.innerHTML='<h2>Move room '+safe(beds[i][0])+'</h2>'+team.map(([name,c],n)=>{let count=owners.filter(x=>x===n).length;return '<button '+(owners[i]===n||count>=c?'disabled':'')+' onclick="owners['+i+']='+n+';move.close();render()">'+safe(name)+' · '+count+'/'+c+(owners[i]===n?' (current)':'')+'</button>'}).join('')+'<button onclick="move.close()">Cancel</button>'
+move.showModal()
+}
+for(let el of [nurses,rooms]){
+let file=document.createElement('input');file.type='file';file.accept='.csv,.txt';file.onchange=async()=>{if(file.files.length)el.value=await file.files[0].text();file.value=''};el.parentElement.after(file)
+}
+function edit(){
+titleInput.value=shift.textContent;nurses.value=team.join('\n');rooms.value=beds.join('\n');err.textContent='';editor.showModal()
+}
+function parse(el,max){
+let seen=new Set()
+return el.value.trim().split(/\r?\n/).map((line,i)=>{
+let [name,v,extra]=line.split(',').map(x=>x.trim())
+if(!name||seen.has(name.toLowerCase())||extra!==undefined||!/^\d+$/.test(v)||+v<1||+v>max||!Number.isSafeInteger(+v))throw Error(el.id+' line '+(i+1)+' needs a unique label and a valid positive whole number.')
+seen.add(name.toLowerCase());return [name,+v]
+})
+}
+form.onsubmit=e=>{e.preventDefault();try{
+let t=parse(nurses,Infinity),b=parse(rooms,3);team=t;beds=b;shift.textContent=titleInput.value;assign();editor.close()
+}catch(error){err.textContent=error.message}}
+assign()
+</script>
